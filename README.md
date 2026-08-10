@@ -24,7 +24,6 @@ crates/crypto   - сид фразы, подписи, коды приглашен
 crates/server   - сам релей на tokio и axum
 docs            - протокол, приватность, изменения в клиенте
 deploy          - systemd unit и пример nginx с wss
-client-patch    - готовые файлы для mashiro
 ```
 
 ## развёртывание на vps за 5 минут
