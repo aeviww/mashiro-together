@@ -1,0 +1,9 @@
+target
+.git
+.github
+docs
+client-patch
+*.md
+!README.md
+.env
+*.zip

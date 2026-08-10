@@ -1,0 +1,31 @@
+services:
+  relay:
+    build: .
+    image: mashiro-together-server:latest
+    container_name: mashiro-together
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:7332:7332"
+    environment:
+      MASHIRO_TOGETHER_ADDRESS: "0.0.0.0"
+      MASHIRO_TOGETHER_PORT: "7332"
+      MASHIRO_TOGETHER_LOG_LEVEL: "info"
+      MASHIRO_TOGETHER_TRUST_PROXY: "true"
+      MASHIRO_TOGETHER_METRICS_ENABLED: "false"
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+    healthcheck:
+      test: ["CMD", "/usr/local/bin/mashiro-together-server", "--version"]
+      interval: 30s
+      timeout: 5s
+      retries: 3

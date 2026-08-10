@@ -1,0 +1,34 @@
+[package]
+name = "mashiro-together-server"
+description = "Сервер-релей режима «слушать вместе» для клиента mashiro"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+
+[lib]
+name = "relay"
+path = "src/lib.rs"
+
+[[bin]]
+name = "mashiro-together-server"
+path = "src/main.rs"
+
+[dependencies]
+mashiro-together-crypto.workspace = true
+axum.workspace = true
+ed25519-dalek.workspace = true
+futures-util.workspace = true
+rand.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+tokio.workspace = true
+toml.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+
+[dev-dependencies]
+tokio-tungstenite.workspace = true

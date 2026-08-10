@@ -1,0 +1,36 @@
+[workspace]
+resolver = "2"
+members = ["crates/crypto", "crates/server"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.75"
+license = "MIT"
+repository = "https://github.com/mashiro-music/mashiro-together-server"
+authors = ["mashiro contributors"]
+
+[workspace.dependencies]
+mashiro-together-crypto = { path = "crates/crypto", version = "0.1.0" }
+axum = { version = "0.7", features = ["ws"] }
+base64 = "0.22"
+bip39 = { version = "2", features = ["rand"] }
+chacha20poly1305 = "0.10"
+data-encoding = "2"
+ed25519-dalek = "2"
+futures-util = { version = "0.3", default-features = false, features = ["sink", "std"] }
+hkdf = "0.12"
+rand = "0.8"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+tokio = { version = "1", features = ["macros", "net", "rt-multi-thread", "signal", "sync", "time"] }
+tokio-tungstenite = "0.21"
+toml = "0.8"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "fmt"] }
+
+[profile.release]
+lto = true
+codegen-units = 1
+strip = true

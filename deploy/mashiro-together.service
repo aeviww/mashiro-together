@@ -1,0 +1,42 @@
+[Unit]
+Description=mashiro together relay
+Documentation=https://github.com/mashiro-music/mashiro-together-server
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=mashiro
+Group=mashiro
+WorkingDirectory=/opt/mashiro-together
+Environment=MASHIRO_TOGETHER_CONFIG=/opt/mashiro-together/config.toml
+EnvironmentFile=-/opt/mashiro-together/.env
+ExecStart=/opt/mashiro-together/mashiro-together-server
+Restart=on-failure
+RestartSec=3s
+
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+PrivateDevices=true
+NoNewPrivileges=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictAddressFamilies=AF_INET AF_INET6
+RestrictNamespaces=true
+LockPersonality=true
+MemoryDenyWriteExecute=true
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+UMask=0077
+
+# журнал без payload и адресов, но его можно выключить совсем:
+# MASHIRO_TOGETHER_LOG_LEVEL=off
+StandardOutput=journal
+StandardError=journal
+
+LimitNOFILE=65535
+
+[Install]
+WantedBy=multi-user.target

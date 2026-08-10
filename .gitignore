@@ -1,0 +1,10 @@
+/target
+**/*.rs.bk
+
+config.toml
+.env
+
+.idea/
+.vscode/
+.DS_Store
+*.zip
