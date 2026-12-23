@@ -135,7 +135,7 @@ curl -s https://mydomain.example/health
 
 ## лицензия
 
-gpl-3.0, см. `LICENSE`
+agpl-3.0-or-later, см. `LICENSE`
 
 ## временное аудио комнаты
 
