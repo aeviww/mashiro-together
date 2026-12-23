@@ -18,6 +18,7 @@ pub fn spawn(state: Shared) -> JoinHandle<()> {
             let now = Instant::now();
             state.rooms.sweep(now);
             state.sessions.sweep(now);
+            state.media.sweep(&state.rooms);
         }
     })
 }

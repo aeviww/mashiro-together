@@ -34,6 +34,7 @@ pub struct Context {
     pub seat: Option<Seat>,
     
     pub nick: String,
+    media_token: Option<String>,
     
     _lease: ConnectionLease,
 }
@@ -52,6 +53,7 @@ impl Context {
             room: None,
             seat: None,
             nick: String::new(),
+            media_token: None,
             _lease: lease,
         }
     }
@@ -136,6 +138,9 @@ impl Context {
 
     
     pub fn enter(&mut self, room: String, seat: Seat, nick: String) {
+        let token = self.state.media.register(room.clone(), seat);
+        self.media_token = Some(token.clone());
+        self.send(&ServerMessage::MediaAccess { token });
         self.room = Some(room);
         self.seat = Some(seat);
         self.nick = nick;
@@ -143,6 +148,7 @@ impl Context {
 
     
     pub fn forget_room(&mut self) {
+        if let Some(token) = self.media_token.take() { self.state.media.revoke(&token); }
         self.room = None;
         self.seat = None;
     }

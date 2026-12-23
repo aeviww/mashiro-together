@@ -266,6 +266,14 @@ impl Registry {
         self.rooms().get(id).map(Room::host)
     }
 
+    pub fn media_access(&self, room: &str, seat: Seat, host_only: bool) -> bool {
+        self.rooms().get(room).is_some_and(|r| r.media_access(seat, host_only))
+    }
+
+    pub fn has_online(&self, room: &str) -> bool {
+        self.rooms().get(room).is_some_and(Room::has_online)
+    }
+
     fn rooms(&self) -> MutexGuard<'_, HashMap<String, Room>> {
         self.rooms.lock().unwrap_or_else(PoisonError::into_inner)
     }

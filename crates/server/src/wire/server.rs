@@ -32,6 +32,8 @@ pub enum ServerMessage {
     
     #[serde(rename = "welcome")]
     Welcome { id: u64, room: String, host: u64 },
+    #[serde(rename = "media.access")]
+    MediaAccess { token: String },
     
     #[serde(rename = "peers")]
     Peers { peers: Vec<PeerView>, host: u64 },

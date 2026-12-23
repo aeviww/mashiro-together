@@ -13,6 +13,9 @@ const SIZE_SLACK: usize = 4 * 1024;
 
 pub fn build(state: Shared) -> Router {
     let mut router = Router::new()
+        .route("/rooms/:room/media", axum::routing::post(crate::media::upload))
+        .route("/rooms/:room/media/:id", get(crate::media::download))
+        .route("/rooms/:room/media/by-hash/:digest", get(crate::media::lookup))
         .route("/health", get(health::handler))
         .route("/ws", get(upgrade));
 

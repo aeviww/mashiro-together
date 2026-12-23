@@ -19,6 +19,7 @@ pub struct AppState {
     pub counters: Arc<Counters>,
     
     pub rooms: Registry,
+    pub media: crate::media::MediaStore,
     
     pub sessions: SessionStore,
     
@@ -39,6 +40,7 @@ impl AppState {
             config,
             counters,
             rooms,
+            media: crate::media::MediaStore::default(),
             sessions: SessionStore::new(),
             ip_guard,
             started: Instant::now(),

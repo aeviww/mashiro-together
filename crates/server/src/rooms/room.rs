@@ -73,6 +73,12 @@ impl Room {
         self.peers.len()
     }
 
+    pub fn media_access(&self, seat: Seat, host_only: bool) -> bool {
+        (!host_only || self.host == seat.id) && self.peers.iter().any(|p| p.id() == seat.id && p.matches(seat.epoch) && p.online())
+    }
+
+    pub fn has_online(&self) -> bool { self.peers.iter().any(Peer::online) }
+
     pub fn is_empty(&self) -> bool {
         self.peers.is_empty()
     }
