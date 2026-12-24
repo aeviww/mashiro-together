@@ -3,7 +3,7 @@ resolver = "2"
 members = ["crates/crypto", "crates/server"]
 
 [workspace.package]
-version = "0.1.0"
+version = "0.2.0"
 edition = "2021"
 rust-version = "1.85"
 license = "AGPL-3.0-or-later"
@@ -11,7 +11,7 @@ repository = "https://github.com/mashiro-music/mashiro-together-server"
 authors = ["mashiro contributors"]
 
 [workspace.dependencies]
-mashiro-together-crypto = { path = "crates/crypto", version = "0.1.0" }
+mashiro-together-crypto = { path = "crates/crypto", version = "0.2.0" }
 axum = { version = "0.7", features = ["ws"] }
 base64 = "0.22"
 bip39 = { version = "2", features = ["rand"] }
